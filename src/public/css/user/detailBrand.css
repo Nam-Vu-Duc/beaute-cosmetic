@@ -1,0 +1,288 @@
+/* ==================== DETAIL BRAND CONTAINER ==================== */
+.detail-brand-container {
+  width: 85%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ==================== BRAND TABLE SECTION ==================== */
+.detail-brand-container .table {
+  background: transparent;
+  border-radius: 12px;
+  border: 1px solid #CCDFE3;
+  padding: 30px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ==================== IMAGE BOX ==================== */
+.detail-brand-container .image-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.detail-brand-container .image {
+  width: 100%;
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.detail-brand-container .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.detail-brand-container .image img:hover {
+  transform: scale(1.05);
+}
+
+.detail-brand-container .thumbnails {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.detail-brand-container .thumbnails img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #CCDFE3;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.detail-brand-container .thumbnails img:hover {
+  border-color: #2B6377;
+  transform: scale(1.08);
+}
+
+.detail-brand-container .thumbnails img.active {
+  border-color: #2B6377;
+  box-shadow: 0 4px 12px rgba(43, 99, 119, 0.2);
+}
+
+/* ==================== DETAILS BOX ==================== */
+.detail-brand-container .details-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-brand-container #title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #2B6377;
+  margin: 0;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.detail-brand-container #description {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== MORE DETAILS SECTION ==================== */
+.detail-brand-container .more-details {
+  background: transparent;
+  border-radius: 12px;
+  border: 1px solid #CCDFE3;
+  padding: 30px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-brand-container .more-details h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2B6377;
+  margin: 0;
+  padding: 0 0 12px 0;
+  border-bottom: 2px solid #94CCDF;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detail-brand-container .more-details p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.8;
+  margin: 0;
+  white-space: pre-line;
+  font-weight: 500;
+}
+
+/* ==================== RELATED PRODUCTS SECTION ==================== */
+.detail-brand-container .related-products {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detail-brand-container .related-products .title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #2B6377, #94CCDF);
+  color: white;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.detail-brand-container .related-products .title .main-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.detail-brand-container .related-products .products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .detail-brand-container {
+    width: 95%;
+    padding: 15px;
+    gap: 25px;
+  }
+
+  .detail-brand-container .table {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 20px;
+  }
+
+  .detail-brand-container .related-products .products {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .detail-brand-container {
+    width: 100%;
+    padding: 10px;
+    gap: 20px;
+  }
+
+  .detail-brand-container .table {
+    padding: 15px;
+    grid-template-columns: 1fr;
+  }
+
+  .detail-brand-container #title {
+    font-size: 24px;
+  }
+
+  .detail-brand-container #description {
+    font-size: 14px;
+    -webkit-line-clamp: 3;
+  }
+
+  .detail-brand-container .more-details {
+    padding: 15px;
+  }
+
+  .detail-brand-container .more-details h3 {
+    font-size: 18px;
+  }
+
+  .detail-brand-container .more-details p {
+    font-size: 14px;
+  }
+
+  .detail-brand-container .related-products .products {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-brand-container .table {
+    padding: 12px;
+    gap: 15px;
+  }
+
+  .detail-brand-container .image {
+    aspect-ratio: auto;
+    min-height: 250px;
+  }
+
+  .detail-brand-container #title {
+    font-size: 20px;
+  }
+
+  .detail-brand-container #description {
+    font-size: 13px;
+    -webkit-line-clamp: 2;
+  }
+
+  .detail-brand-container .thumbnails img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .detail-brand-container .more-details {
+    padding: 12px;
+  }
+
+  .detail-brand-container .more-details h3 {
+    font-size: 16px;
+  }
+
+  .detail-brand-container .more-details p {
+    font-size: 12px;
+  }
+
+  .detail-brand-container .related-products .title {
+    padding: 12px 16px;
+  }
+
+  .detail-brand-container .related-products .title .main-title {
+    font-size: 16px;
+  }
+
+  .detail-brand-container .related-products .products {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+  }
+}

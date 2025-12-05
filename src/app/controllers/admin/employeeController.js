@@ -1,0 +1,120 @@
+const employee = require('../../models/employeeModel')
+const store = require('../../models/storeModel')
+const position = require('../../models/positionModel')
+const bcrypt = require('bcryptjs')
+
+class allEmployeesController {
+  async getEmployees(req, res, next) {
+    try {
+      const currentPage  = req.body.page
+      let sort           = req.body.sort
+      let filter         = req.body.filter
+      const itemsPerPage = req.body.itemsPerPage
+      const skip         = (currentPage - 1) * itemsPerPage
+      const userInfo     = await employee.findOne({ _id: req.cookies.uid }).lean()
+      if (!userInfo) throw new Error('User not found')
+
+      if (Object.keys(sort).length === 0) {
+        sort = { updatedAt: -1 }
+      }
+
+      if (filter['_id']) {
+        filter['_id'] = ObjectId.createFromHexString(filter['_id'])
+      }
+
+      const [data, dataSize] = await Promise.all([
+        employee
+          .find(filter)
+          .sort(sort)
+          .skip(skip)
+          .limit(itemsPerPage)
+          .lean(),
+        employee.find(filter).countDocuments(),
+      ]) 
+      if (!data) throw new Error('Data not found')
+      
+      return res.json({data: data, data_size: dataSize})
+    } catch (error) {
+      console.log(error)
+      return res.json({error: error.message})
+    }
+  }
+
+  async getFilter(req, res, next) {
+    try {
+      const [positions, stores] = await Promise.all([
+        position.find().lean(),
+        store.find().lean()
+      ])
+  
+      return res.json({position: positions, store: stores})
+    } catch (error) {
+      return res.json({error: error.message})
+    }
+  }
+
+  async allEmployees(req, res, next) {
+    try {
+      return res.render('admin/all/employee', { title: 'Employee List', layout: 'admin' })
+    } catch (error) {
+      return res.status(403).render('partials/denyUserAccess', { title: 'Not found', layout: 'empty' })
+    }
+  }
+
+  async getEmployee(req, res, next) {
+    try {
+      const [employeeInfo, storesInfo, positionsInfo] = await Promise.all([
+        employee.findOne({ _id: req.body.id }).lean(),
+        store.find().lean(),
+        position.find().lean()
+      ])
+      if (!employeeInfo) throw new Error('error')
+  
+      return res.json({employeeInfo: employeeInfo, storesInfo: storesInfo, positionsInfo: positionsInfo})
+    } catch (error) {
+      return res.json({error: error.message})
+    }
+  }
+
+  async employeeUpdate(req, res, next) {
+    try {
+      await employee.updateOne({ _id: req.body.id }, {
+        name     : req.body.name    ,
+        role     : req.body.role    ,
+        phone    : req.body.phone   ,
+        address  : req.body.address ,
+        gender   : req.body.gender  ,
+        dob      : req.body.dob
+      })
+  
+      return res.json({message: 'Updated successfully'})
+    } catch (error) {
+      return res.json({error: error.message})
+    }
+  }
+
+  async employeeCreated(req, res, next) {
+    try {
+      const empExist = await employee.findOne({ email: req.body.email })
+      if (empExist) throw new Error('Account already exists')
+  
+      const salt = await bcrypt.genSalt(10)
+      const hashedPassword = await bcrypt.hash(req.body.password, salt)
+  
+      const newEmp = new employee({
+        email     : req.body.email,
+        password  : hashedPassword,
+        role      : req.body.role,
+        name      : req.body.name,
+        phone     : req.body.phone,
+        address   : req.body.address,
+      })
+      await newEmp.save()
+      
+      return res.json({message: 'Created successfully'})
+    } catch (error) {
+      return res.json({error: error.message})
+    }
+  }
+}
+module.exports = new allEmployeesController
